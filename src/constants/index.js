@@ -11,8 +11,46 @@ import dataJobOffersThumb from "../assets/projects/thumbs/data_ai_job_offers.web
 import smartphonesThumb from "../assets/projects/thumbs/smartphones.webp";
 import mobilityTfgThumb from "../assets/projects/thumbs/mobility-tfg-head.webp";
 import forecastingTfgThumb from "../assets/projects/thumbs/tfg-forecasting-head.webp";
+import neuripsPaperImage from "../assets/projects/neurips-paper-cover.webp";
+import neuripsPaperThumb from "../assets/projects/thumbs/neurips-paper-cover.webp";
 
 export const projects = [
+  {
+    slug: "neurips-2026-econometric-world-models",
+    name: "Towards Econometric World Models: Structural Multimodality and the Terrastat Dataset",
+    subtitle: "Workshop paper · FMTS · Sydney",
+    kind: "NeurIPS 2026 Workshop",
+    category: "paper",
+    authors: "Iker Rosales Saiz, Pablo Montero-Manso, Emilio Parrado-Hernández · UC3M & The University of Sydney",
+    highlights: [
+      { value: "1.05B", label: "series with text" },
+      { value: "6.7–12.6%", label: "lower MAE with text" },
+    ],
+    description: "Workshop paper at NeurIPS 2026 with two contributions: (1) Terrastat, a dataset of 1.05B economic time series that keep their text; (2) NeuroSym-CBF, a model where numbers and text may only set an explicit econometric state (level, trend, seasonality), so forecasts improve on average and each intervention is traceable to the state.",
+    details: [
+      [
+        { text: "Accepted at the NeurIPS 2026 workshop " },
+        { text: "Foundation Models for Temporal Systems", href: "https://fmts-workshop.github.io/" },
+        { text: " (FMTS), with Pablo Montero-Manso (The University of Sydney) and Emilio Parrado-Hernández (UC3M). Poster on Friday 11 December 2026, room C4.5." },
+      ],
+      [
+        { text: "Contribution 1, dataset. " },
+        { text: "Terrastat", href: "https://pmontman.github.io/terrastat/" },
+        { text: ": 1.05B series and 7.6B observations from FRED, Eurostat and the OECD in one 36-column schema, each series with its title, units, codes and notes." },
+      ],
+      "Contribution 2, model. NeuroSym-CBF (structural multimodality): a sparse Top-K bottleneck over numerical and T5 text embeddings modulates a structural state through FiLM; neither modality can write the forecast directly.",
+      "Lower scaled MAE than Chronos-2, TimesFM-200M, AutoETS and an in-domain TFT at all five context lengths on FRED-194k, and 6.7–12.6% better than the same model without text.",
+      "Interventions on single bottleneck codes are traceable to level, trend and seasonal coefficients; 56% of codes match a FRED tag (lift ≥ 5).",
+    ],
+    technologies: ["PyTorch", "Time series foundation models", "Sparse Autoencoders", "FiLM", "T5", "Chronos-2", "TimesFM", "FRED / Eurostat / OECD"],
+    page: "/neurips2026/",
+    paper: "https://openreview.net/forum?id=iPuK61W11H",
+    link: "https://github.com/ikerosales/NeuroSym-CBF",
+    extraLinks: [{ label: "Terrastat", href: "https://pmontman.github.io/terrastat/" }],
+    image: neuripsPaperImage,
+    thumb: neuripsPaperThumb,
+    accent: "NeurIPS"
+  },
   {
     slug: "neurosym-forecasting",
     name: "Adjusted by Text: A Neuro-Symbolic Approach to Metadata-Enriched Time Series Forecasting",
@@ -36,6 +74,11 @@ export const projects = [
         { text: " (Amazon), " },
         { text: "TimesFM 200M", href: "https://huggingface.co/google/timesfm-1.0-200m" },
         { text: " (Google) and AutoETS, beating all in Win Rate, MAE, and MASE across 5 context for an horizon of 18 months." },
+      ],
+      [
+        { text: "Extended into a paper accepted at a NeurIPS 2026 workshop: " },
+        { text: "Towards Econometric World Models", href: "/neurips2026/" },
+        { text: "." },
       ]
     ],
     technologies: ["Python", "PyTorch", "HuggingFace Transformers", "scikit-learn", "statsforecast", "Sparse Autoencoders", "FiLM", "FRED API", "LaTeX"],

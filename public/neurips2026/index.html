@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Towards Econometric World Models: Structural Multimodality and the Terrastat Dataset | NeurIPS 2026 Workshop (FMTS)</title>
+  <meta name="description" content="Iker Rosales Saiz, Pablo Montero-Manso and Emilio Parrado-Hernández, NeurIPS 2026 Workshop (FMTS). Terrastat: 1.05B economic time series with text from FRED, Eurostat and the OECD. NeuroSym-CBF: text and numbers may only set an explicit econometric state, beating Chronos-2, TimesFM and TFT on FRED-194k." />
+  <meta name="author" content="Iker Rosales Saiz" />
+  <meta name="keywords" content="NeurIPS 2026, FMTS workshop, econometric world models, structural multimodality, Terrastat, NeuroSym-CBF, time series foundation models, multimodal forecasting, concept bottleneck, sparse autoencoder, FiLM, FRED, Iker Rosales" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#111111" />
+  <link rel="canonical" href="https://ikerosales.github.io/neurips2026/" />
+  <link rel="icon" type="image/png" href="/head-icon.png" />
+
+  <!-- Google Scholar -->
+  <meta name="citation_title" content="Towards Econometric World Models: Structural Multimodality and the Terrastat Dataset" />
+  <meta name="citation_author" content="Rosales Saiz, Iker" />
+  <meta name="citation_author_institution" content="Universidad Carlos III de Madrid" />
+  <meta name="citation_author" content="Montero-Manso, Pablo" />
+  <meta name="citation_author_institution" content="The University of Sydney" />
+  <meta name="citation_author" content="Parrado-Hernández, Emilio" />
+  <meta name="citation_author_institution" content="Universidad Carlos III de Madrid" />
+  <meta name="citation_publication_date" content="2026/12/11" />
+  <meta name="citation_conference_title" content="NeurIPS 2026 Workshop on Foundation Models for Temporal Systems: From Forecasting to World Modeling" />
+  <meta name="citation_abstract_html_url" content="https://ikerosales.github.io/neurips2026/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://ikerosales.github.io/neurips2026/" />
+  <meta property="og:site_name" content="Iker Rosales" />
+  <meta property="og:title" content="Towards Econometric World Models · NeurIPS 2026 Workshop" />
+  <meta property="og:description" content="Structural Multimodality and the Terrastat Dataset. Paper, code (NeuroSym-CBF) and dataset (Terrastat) in one place." />
+  <meta property="og:image" content="https://ikerosales.github.io/neurips2026/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="First page of the paper Towards Econometric World Models, NeurIPS 2026 workshop" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Towards Econometric World Models · NeurIPS 2026 Workshop" />
+  <meta name="twitter:description" content="Structural Multimodality and the Terrastat Dataset. Paper, code and dataset in one place." />
+  <meta name="twitter:image" content="https://ikerosales.github.io/neurips2026/og.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Towards Econometric World Models: Structural Multimodality and the Terrastat Dataset",
+    "name": "Towards Econometric World Models: Structural Multimodality and the Terrastat Dataset",
+    "url": "https://ikerosales.github.io/neurips2026/",
+    "sameAs": ["https://openreview.net/forum?id=iPuK61W11H"],
+    "image": "https://ikerosales.github.io/neurips2026/og.jpg",
+    "datePublished": "2026-12-11",
+    "mainEntityOfPage": "https://ikerosales.github.io/neurips2026/",
+    "abstract": "We introduce Terrastat, a corpus of one billion economic time series from FRED, Eurostat and the OECD in which each series carries its descriptive text, and argue for structural multimodality: numeric history and text may only set an explicit econometric state (level, trend, seasonality). NeuroSym-CBF implements this with a sparse Top-K bottleneck acting on the state's coefficients; it attains lower scaled MAE than Chronos-2, TimesFM-200M, AutoETS and an in-domain TFT at all five context lengths and improves 6.7-12.6% over a numerical-only ablation.",
+    "inLanguage": "en",
+    "keywords": "econometric world models, structural multimodality, time series foundation models, multimodal forecasting, Terrastat, NeuroSym-CBF",
+    "author": [
+      {"@type": "Person", "name": "Iker Rosales Saiz", "url": "https://ikerosales.github.io/", "sameAs": ["https://github.com/ikerosales", "https://www.linkedin.com/in/iker-rosales-saiz-49218531b/"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Universidad Carlos III de Madrid"}},
+      {"@type": "Person", "name": "Pablo Montero-Manso", "affiliation": {"@type": "CollegeOrUniversity", "name": "The University of Sydney"}},
+      {"@type": "Person", "name": "Emilio Parrado-Hernández", "affiliation": {"@type": "CollegeOrUniversity", "name": "Universidad Carlos III de Madrid"}}
+    ],
+    "publication": {
+      "@type": "PublicationEvent",
+      "name": "NeurIPS 2026 Workshop on Foundation Models for Temporal Systems: From Forecasting to World Modeling (FMTS)",
+      "startDate": "2026-12-11",
+      "location": {"@type": "Place", "name": "Sydney, Australia"}
+    },
+    "mentions": [
+      {"@type": "Dataset", "name": "Terrastat", "url": "https://pmontman.github.io/terrastat/", "description": "Corpus of 1.05 billion economic time series with descriptive text from FRED, Eurostat and the OECD."},
+      {"@type": "SoftwareSourceCode", "name": "NeuroSym-CBF", "codeRepository": "https://github.com/ikerosales/NeuroSym-CBF", "programmingLanguage": "Python"}
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NNVVDPF8');</script>
+  <!-- End Google Tag Manager -->
+  <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "zf4cqxkanm");
+  </script>
+
+  <style>
+    :root {
+      --bg: #111; --panel: #151515; --panel-2: #121212; --line: #232323; --line-2: #2c2c2c;
+      --ink: #ededed; --body: #c9c9c9; --dim: #8f8f8f; --accent: #ffee10;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { color-scheme: dark; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--accent); color: #0a0a0a; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; height: auto; }
+    .nw { white-space: nowrap; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+    .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+    .mono { font-family: var(--mono); }
+
+    /* ---------- top bar ---------- */
+    .top {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(17,17,17,.86); backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px);
+      border-bottom: 1px solid #1c1c1c;
+    }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 15px; }
+    .brand { white-space: nowrap; min-width: 0; }
+    .brand img { width: 28px; height: 28px; border-radius: 50%; }
+    .brand span { color: var(--dim); font-weight: 500; transition: color .2s; }
+    .brand:hover span { color: var(--accent); }
+    .top-links { display: flex; gap: 6px; }
+    .top-links a {
+      font-size: 13px; font-weight: 500; color: var(--dim); text-decoration: none;
+      padding: 11px 12px; border-radius: 999px; transition: color .2s, background .2s;
+    }
+    .top-links a:hover { color: var(--ink); background: #1b1b1b; }
+
+    /* ---------- hero ---------- */
+    .hero { position: relative; overflow: hidden; padding: 72px 0 56px; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background-image: radial-gradient(#2a2a2a 1px, transparent 1.2px); background-size: 28px 28px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%);
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%);
+    }
+    .hero::after {
+      content: ""; position: absolute; z-index: -1; width: 720px; height: 720px; right: -260px; top: -320px;
+      background: radial-gradient(closest-side, rgba(255,238,16,.10), transparent); pointer-events: none;
+    }
+    .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 26px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono);
+      font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      padding: 7px 13px; border-radius: 999px;
+    }
+    .badge.is-main { background: var(--accent); color: #0a0a0a; }
+    .badge.is-ghost { border: 1px solid var(--line-2); color: var(--body); }
+    .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #0a0a0a; }
+    h1 {
+      font-size: clamp(32px, 5.4vw, 60px); line-height: 1.04; letter-spacing: -0.025em; word-spacing: .04em; font-weight: 800;
+      max-width: 17ch; text-wrap: balance;
+    }
+    h1 .hl { color: var(--accent); }
+    .h1-sub {
+      display: block; margin-top: 14px; font-size: clamp(19px, 2.4vw, 27px); line-height: 1.3;
+      font-weight: 600; letter-spacing: -0.02em; color: #d6d6d6; max-width: 34ch;
+    }
+    .sc { font-variant: small-caps; letter-spacing: .02em; }
+    .authors { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 17px; font-weight: 600; }
+    .authors a { text-decoration: none; border-bottom: 1px solid rgba(255,238,16,.5); transition: color .2s, border-color .2s; }
+    .authors a:hover { color: var(--accent); border-color: var(--accent); }
+    .authors sup { color: var(--dim); font-weight: 500; font-size: .66em; margin-left: 2px; }
+    .affil { margin-top: 6px; color: var(--dim); font-size: 14px; display: flex; flex-wrap: wrap; gap: 2px 18px; }
+    .affil sup { font-size: .75em; margin-right: 2px; }
+    .venue { margin-top: 18px; color: var(--body); font-size: 15px; max-width: 64ch; }
+    .venue a { color: var(--ink); text-decoration-color: rgba(255,238,16,.5); text-underline-offset: 3px; }
+    .venue a:hover { color: var(--accent); }
+
+    .btns { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 18px;
+      border-radius: 999px; border: 1px solid #2e2e2e; background: #1a1a1a; color: var(--ink);
+      font-size: 14.5px; font-weight: 600; text-decoration: none; white-space: nowrap;
+      transition: border-color .25s, color .25s, box-shadow .25s, transform .3s var(--ease);
+    }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    .btn.is-primary { background: var(--accent); border-color: var(--accent); color: #0a0a0a; }
+    .btn.is-primary:hover { color: #0a0a0a; box-shadow: 0 12px 30px -12px rgba(255,238,16,.85); }
+    .btn small { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--dim); }
+    .btn.is-primary small { color: rgba(10,10,10,.6); }
+    /* hero actions: the first thing a visitor from the poster QR should find */
+    .hero .btns .btn { min-height: 58px; padding: 0 26px; font-size: 16.5px; font-weight: 700; gap: 11px;
+      border: 1.5px solid rgba(255,238,16,.55); background: rgba(255,238,16,.06); }
+    .hero .btns .btn svg { width: 21px; height: 21px; color: var(--accent); }
+    .hero .btns .btn:hover { background: rgba(255,238,16,.12); }
+    .hero .btns .btn.is-primary { background: var(--accent); border-color: var(--accent); box-shadow: 0 14px 36px -14px rgba(255,238,16,.7); }
+    .hero .btns .btn.is-primary svg { color: #0a0a0a; }
+    .hero .btns .btn small { font-size: 12px; color: #a8a8a8; }
+    .hero .btns .btn.is-primary small { color: rgba(10,10,10,.62); }
+    .hero .btns .btn.is-plain { border-color: #2e2e2e; background: #1a1a1a; }
+    .hero .btns .btn.is-plain svg { color: var(--body); }
+    .venue { margin-top: 22px; }
+
+    /* floating quick links once the hero buttons scroll away */
+    .dock {
+      position: fixed; z-index: 20; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 140%); opacity: 0; pointer-events: none;
+      display: flex; gap: 6px; padding: 6px; border-radius: 999px;
+      background: rgba(20,20,20,.92); border: 1px solid #2c2c2c;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 18px 40px -12px rgba(0,0,0,.8);
+      transition: transform .45s var(--ease), opacity .3s;
+    }
+    .dock.is-on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+    .dock a {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px;
+      border-radius: 999px; font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap;
+      color: var(--ink); border: 1.5px solid rgba(255,238,16,.5); transition: background .2s;
+    }
+    .dock a:hover { background: rgba(255,238,16,.12); }
+    .dock a svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
+    .dock a.is-primary { background: var(--accent); border-color: var(--accent); color: #0a0a0a; }
+    .dock a.is-primary svg { color: #0a0a0a; }
+
+    /* ---------- presenting ---------- */
+    .present {
+      margin-top: 36px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px 20px;
+      padding: 18px 22px; border: 1px solid rgba(255,238,16,.28); border-radius: 18px;
+      background: linear-gradient(100deg, rgba(255,238,16,.07), rgba(255,238,16,0) 60%), var(--panel);
+    }
+    .present-date {
+      display: grid; place-items: center; width: 68px; height: 68px; border-radius: 14px;
+      background: var(--accent); color: #0a0a0a; line-height: 1; text-align: center;
+    }
+    .present-date b { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+    .present-date span { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .14em; }
+    .present-text strong { display: block; font-size: 17px; line-height: 1.35; }
+    .present-text p { color: var(--body); font-size: 14.5px; margin-top: 3px; }
+
+    /* ---------- sections ---------- */
+    section { padding: 56px 0; border-top: 1px solid #1a1a1a; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px;
+      letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin-bottom: 14px;
+    }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    h2 { font-size: clamp(24px, 3.2vw, 34px); line-height: 1.15; letter-spacing: -0.02em; word-spacing: .05em; font-weight: 800; margin-bottom: 18px; text-wrap: balance; }
+    p.lead { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.5; color: #e2e2e2; font-weight: 500; max-width: 46ch; text-wrap: pretty; }
+    p.lead em { font-style: normal; color: var(--accent); }
+    .prose { color: var(--body); font-size: 16px; line-height: 1.75; max-width: 72ch; text-wrap: pretty; }
+    .prose + .prose { margin-top: 14px; }
+    .prose strong { color: var(--ink); font-weight: 600; }
+
+    .stats { margin-top: 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .stat { border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 16px; background: var(--panel-2); }
+    .stat dt { font-size: clamp(26px, 3.4vw, 36px); font-weight: 800; letter-spacing: -0.035em; color: var(--accent); line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .stat dd { margin-top: 8px; color: var(--body); font-size: 13.5px; line-height: 1.45; }
+
+    figure { margin-top: 30px; }
+    .fig {
+      display: block; background: #fff; border-radius: 16px; padding: clamp(10px, 2.4vw, 26px);
+      border: 1px solid var(--line); overflow: hidden; text-decoration: none;
+    }
+    .fig img { width: 100%; }
+    figcaption { margin-top: 14px; color: #b4b4b4; font-size: 14.5px; line-height: 1.6; max-width: 80ch; }
+    figcaption b { color: var(--ink); font-weight: 600; }
+    .zoom-hint { display: none; }
+
+    /* results table */
+    .table-wrap {
+      margin-top: 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel-2);
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; }
+    caption { text-align: left; padding: 16px 20px 4px; color: var(--dim); font-size: 13px; }
+    th, td { padding: 12px 16px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; padding-left: 20px; }
+    th:last-child, td:last-child { padding-right: 20px; }
+    thead th { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--dim); border-bottom: 1px solid var(--line-2); }
+    tbody td { color: var(--body); border-bottom: 1px solid #1c1c1c; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr.ours td { color: var(--accent); font-weight: 700; background: rgba(255,238,16,.05); }
+    .note {
+      margin-top: 16px; padding: 14px 18px; border-left: 3px solid var(--accent); background: var(--panel);
+      border-radius: 0 12px 12px 0; color: var(--body); font-size: 15px; max-width: 72ch;
+    }
+    .note strong { color: var(--ink); }
+
+    /* resources */
+    .res { margin-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card {
+      position: relative; display: flex; flex-direction: column; gap: 10px; padding: 22px;
+      border: 1px solid var(--line); border-radius: 18px; background: var(--panel);
+      text-decoration: none; transition: border-color .3s, transform .35s var(--ease);
+    }
+    .card:hover { border-color: rgba(255,238,16,.5); transform: translateY(-3px); }
+    .card-ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: #1d1d1d; border: 1px solid var(--line-2); color: var(--accent); }
+    .card-ico svg { width: 20px; height: 20px; }
+    .card h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+    .card p { color: var(--body); font-size: 14px; line-height: 1.6; flex: 1; }
+    .card .go { font-family: var(--mono); font-size: 12px; color: var(--dim); display: inline-flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }
+    .card:hover .go { color: var(--accent); }
+    .card .sub { display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 1; }
+    .card .sub a { font-family: var(--mono); font-size: 12px; color: var(--dim); text-decoration: none; border: 1px solid var(--line-2); padding: 11px 14px; border-radius: 999px; transition: color .2s, border-color .2s; }
+    .card .sub a:hover { color: var(--accent); border-color: var(--accent); }
+    .card.is-split { cursor: default; }
+    .card.is-split:hover { transform: none; }
+
+    /* bibtex */
+    .bib { position: relative; margin-top: 22px; }
+    pre {
+      font-family: var(--mono); font-size: 13.5px; line-height: 1.7; color: #d8d8d8;
+      background: #0c0c0c; border: 1px solid var(--line); border-radius: 16px;
+      padding: 22px 24px; overflow-x: auto; white-space: pre;
+    }
+    .copy {
+      position: absolute; top: 12px; right: 12px; appearance: none; cursor: pointer;
+      font: 600 12.5px/1 "Poppins", sans-serif; color: var(--ink); background: #1b1b1b;
+      border: 1px solid #2e2e2e; border-radius: 999px; padding: 12px 16px; transition: border-color .2s, color .2s;
+    }
+    .copy:hover { border-color: var(--accent); color: var(--accent); }
+    .copy.is-done { background: var(--accent); color: #0a0a0a; border-color: var(--accent); }
+
+    /* contact */
+    .contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+    .contact p { color: var(--body); max-width: 52ch; }
+
+    footer { border-top: 1px solid #1a1a1a; padding: 28px 0 calc(28px + env(safe-area-inset-bottom)); color: var(--dim); font-size: 13px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    footer a { color: var(--body); text-decoration: none; display: inline-block; padding: 10px 0; }
+    footer a:hover { color: var(--accent); }
+
+
+    /* two contributions */
+    .eb-num { color: var(--accent); font-weight: 700; }
+    .contrib { margin-top: 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .contrib-card {
+      display: flex; flex-direction: column; gap: 12px; padding: 26px; border-radius: 20px;
+      border: 1px solid var(--line-2); background: var(--panel);
+    }
+    .contrib-card:first-child { background: linear-gradient(140deg, rgba(91,155,213,.10), rgba(91,155,213,0) 55%), var(--panel); }
+    .contrib-card:last-child { background: linear-gradient(140deg, rgba(255,238,16,.08), rgba(255,238,16,0) 55%), var(--panel); }
+    .contrib-top { display: flex; align-items: center; gap: 12px; }
+    .contrib-n { font-family: var(--mono); font-size: 34px; font-weight: 700; line-height: 1; color: var(--accent); letter-spacing: -0.04em; }
+    .contrib-tag { font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--body); border: 1px solid var(--line-2); border-radius: 999px; padding: 5px 11px; }
+    .contrib-card h3 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    .contrib-card p { color: var(--body); font-size: 15px; line-height: 1.65; flex: 1; }
+    .contrib-card p strong { color: var(--ink); }
+    .contrib-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .contrib-links a {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px;
+      font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid var(--line-2); color: var(--ink); transition: border-color .2s, color .2s;
+    }
+    .contrib-links a:last-child { border-color: rgba(255,238,16,.5); }
+    .contrib-links a:hover { border-color: var(--accent); color: var(--accent); }
+    .contrib-links svg { width: 15px; height: 15px; }
+
+    .split { margin-top: 6px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+    .ticks { list-style: none; margin-top: 16px; display: grid; gap: 10px; max-width: 62ch; }
+    .ticks li { position: relative; padding-left: 22px; color: var(--body); font-size: 15.5px; line-height: 1.65; }
+    .ticks li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+    .ticks strong { color: var(--ink); font-weight: 600; }
+    .inline-btns { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn.is-outline { border: 1.5px solid rgba(255,238,16,.55); background: rgba(255,238,16,.06); }
+    .btn.is-outline svg { color: var(--accent); }
+    .record { border: 1px solid var(--line-2); border-radius: 18px; background: #0d0d0d; padding: 20px 22px; font-family: var(--mono); }
+    .record-h { font-size: 12.5px; color: var(--dim); margin-bottom: 12px; font-family: "Poppins", sans-serif; }
+    .record-h b { color: var(--accent); font-family: var(--mono); }
+    .record dl div { display: grid; grid-template-columns: 78px 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid #1c1c1c; font-size: 13px; }
+    .record dt { color: var(--dim); }
+    .record dd { color: var(--ink); }
+    .bridge { margin-top: 26px; padding-top: 18px; border-top: 1px dashed var(--line-2); color: var(--body); font-size: 15px; max-width: 80ch; }
+    .bridge strong { color: var(--ink); }
+    .principle {
+      margin: 4px 0 18px; padding: 14px 18px; border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0;
+      background: rgba(255,238,16,.06); font-size: clamp(16px, 1.9vw, 19px); font-weight: 600; color: var(--ink); max-width: 60ch;
+    }
+    .principle strong { color: var(--accent); }
+
+    /* ---------- responsive ---------- */
+    @media (min-width: 1440px) {
+      .wrap { max-width: 1160px; }
+      h1 { font-size: 66px; }
+    }
+    @media (max-width: 900px) {
+      .split { grid-template-columns: 1fr; gap: 22px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .res { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .contrib { grid-template-columns: 1fr; gap: 12px; }
+      .contrib-card { padding: 20px; }
+      .contrib-n { font-size: 28px; }
+      .contrib-card h3 { font-size: 21px; }
+      .record { padding: 16px; }
+      .record dl div { grid-template-columns: 64px 1fr; font-size: 12.5px; }
+      .inline-btns .btn { width: 100%; justify-content: center; min-height: 52px; }
+      .wrap { padding: 0 18px; }
+      .top .wrap { height: 54px; }
+      .top-links a.hide-sm { display: none; }
+      .brand span { display: none; }
+      .top-links a { padding: 11px 10px; }
+      .hide-sm { display: none !important; }
+      .present { margin-top: 28px; }
+      .hero { padding: 44px 0 40px; }
+      .badges { margin-bottom: 20px; gap: 8px; }
+      .badge { font-size: 10.5px; padding: 6px 11px; letter-spacing: .1em; }
+      .authors { font-size: 15.5px; gap: 4px 16px; }
+      .affil { font-size: 13px; }
+      .venue { font-size: 14px; }
+      .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .btn { justify-content: center; padding: 0 12px; font-size: 14px; }
+      .hero .btns { margin-top: 24px; }
+      .hero .btns .btn { min-height: 56px; padding: 0 12px; font-size: 16px; }
+      .hero .btns .btn.is-primary { min-height: 62px; font-size: 17.5px; }
+      .venue { margin-top: 20px; }
+      .dock { left: 12px; right: 12px; transform: translateY(140%); }
+      .dock.is-on { transform: translateY(0); }
+      .dock a { flex: 1 1 0; padding: 0 8px; font-size: 14.5px; gap: 6px; min-height: 50px; }
+      .dock a.is-primary { flex-grow: 1.25; }
+      .btn.is-primary { grid-column: 1 / -1; }
+      .btn small { display: none; }
+      .present { grid-template-columns: 1fr; padding: 16px; gap: 12px; }
+      .present-date { width: auto; height: auto; padding: 8px 12px; display: inline-flex; gap: 8px; justify-self: start; align-items: baseline; }
+      .present-date b { font-size: 20px; }
+      section { padding: 44px 0; }
+      .stats { gap: 8px; }
+      .stat { padding: 14px; border-radius: 14px; }
+      .stat dd { font-size: 12.5px; }
+      .fig { border-radius: 12px; }
+      .zoom-hint { display: inline; }
+      .fig.is-wide { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .fig.is-wide img { width: 760px; max-width: none; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+      /* the whole table fits a phone: no sideways scrolling */
+      table { min-width: 0; font-size: 13px; }
+      caption { padding: 14px 12px 2px; font-size: 12px; }
+      th, td { padding: 10px 5px; }
+      th:first-child, td:first-child { padding-left: 12px; white-space: normal; }
+      th:last-child, td:last-child { padding-right: 12px; }
+      thead th { font-size: 10.5px; letter-spacing: 0; }
+      .contact .btns { grid-template-columns: 1fr; width: 100%; }
+      pre { font-size: 12px; padding: 54px 16px 18px; }
+      .contact .btn { width: 100%; justify-content: center; }
+    }
+    @media (max-width: 360px) {
+      .btns { grid-template-columns: 1fr; }
+      .dock a svg { display: none; }
+      .stats { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NNVVDPF8"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  </svg>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img src="/head-icon.webp" alt="" width="28" height="28" />
+        Iker Rosales <span>/ NeurIPS 2026</span>
+      </a>
+      <nav class="top-links" aria-label="Page">
+        <a href="#results" class="hide-sm">Results</a>
+        <a href="#resources" class="hide-sm">Resources</a>
+        <a href="#cite">Cite</a>
+        <a href="/#projects">Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div class="badges">
+          <span class="badge is-main"><span class="dot" aria-hidden="true"></span>NeurIPS 2026 Workshop</span>
+          <span class="badge is-ghost">FMTS</span>
+          <span class="badge is-ghost hide-sm">Sydney</span>
+        </div>
+
+        <h1>
+          Towards Econometric <span class="hl">World Models</span>
+          <span class="h1-sub">Structural Multimodality and the <span class="sc">Terrastat</span> Dataset</span>
+        </h1>
+
+        <p class="authors">
+          <a href="/">Iker Rosales Saiz<sup>1</sup></a>
+          <span>Pablo <span class="nw">Montero-Manso</span><sup>2</sup></span>
+          <span>Emilio <span class="nw">Parrado-Hernández</span><sup>1</sup></span>
+        </p>
+        <p class="affil">
+          <span><sup>1</sup>Universidad Carlos III de Madrid</span>
+          <span><sup>2</sup>The University of Sydney</span>
+        </p>
+        <div class="btns">
+          <a class="btn is-primary" href="https://openreview.net/forum?id=iPuK61W11H" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-paper"/></svg>Read the paper <small>OpenReview</small>
+          </a>
+          <a class="btn" href="https://github.com/ikerosales/NeuroSym-CBF" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-github"/></svg>Code <small>NeuroSym-CBF</small>
+          </a>
+          <a class="btn" href="https://pmontman.github.io/terrastat/" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-db"/></svg>Terrastat <small>dataset</small>
+          </a>
+          <a class="btn is-plain hide-sm" href="#cite">
+            <svg aria-hidden="true"><use href="#i-quote"/></svg>BibTeX
+          </a>
+        </div>
+        <p class="venue">
+          Accepted at the NeurIPS 2026 workshop
+          <a href="https://fmts-workshop.github.io/" target="_blank" rel="noopener">Foundation Models for Temporal Systems: From Forecasting to World Modeling</a>.
+        </p>
+
+      </div>
+    </div>
+
+    <section id="tldr" aria-labelledby="tldr-h">
+      <div class="wrap">
+        <p class="eyebrow" id="tldr-h">In one sentence</p>
+        <p class="lead">When text can only act through an explicit econometric state, forecasts get <em>better</em> and every edit stays <em>traceable</em>.</p>
+
+        <dl class="stats">
+          <div class="stat"><dt>1.05B</dt><dd>economic time series with text, from FRED, Eurostat and the OECD</dd></div>
+          <div class="stat"><dt>6.7–12.6%</dt><dd>lower MAE than the same model without text</dd></div>
+          <div class="stat"><dt>61%</dt><dd>of series where text helps (MAE win rate vs the no-text model)</dd></div>
+          <div class="stat"><dt>56%</dt><dd>of sparse codes match a FRED tag (lift ≥ 5; 72 of 128)</dd></div>
+        </dl>
+        <div class="present">
+          <div class="present-date" aria-hidden="true"><b>11</b><span>DEC</span></div>
+          <div class="present-text">
+            <strong>Poster at the FMTS workshop · Friday 11 December 2026</strong>
+            <p>Room C4.5, NeurIPS 2026, Sydney. Come say hi, or <a href="https://www.linkedin.com/in/iker-rosales-saiz-49218531b/" target="_blank" rel="noopener">message me</a> to meet during the week.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contributions" aria-labelledby="contrib-h">
+      <div class="wrap">
+        <p class="eyebrow">What the paper contributes</p>
+        <h2 id="contrib-h">Two contributions: a dataset and a model</h2>
+        <div class="contrib">
+          <article class="contrib-card">
+            <div class="contrib-top"><span class="contrib-n">01</span><span class="contrib-tag">Dataset</span></div>
+            <h3><span class="sc">Terrastat</span></h3>
+            <p>A corpus of <strong>1.05 billion</strong> economic time series from FRED, Eurostat and the OECD, each one kept with its text, in a single schema.</p>
+            <div class="contrib-links">
+              <a href="#dataset">Read more</a>
+              <a href="https://pmontman.github.io/terrastat/" target="_blank" rel="noopener">Terrastat site <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+          <article class="contrib-card">
+            <div class="contrib-top"><span class="contrib-n">02</span><span class="contrib-tag">Model</span></div>
+            <h3>NeuroSym-CBF</h3>
+            <p><strong>Structural multimodality</strong>: numbers and text may only set an explicit econometric state (level, trend, seasonality), so every forecast change is traceable.</p>
+            <div class="contrib-links">
+              <a href="#method">Read more</a>
+              <a href="https://github.com/ikerosales/NeuroSym-CBF" target="_blank" rel="noopener">Code <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="dataset" aria-labelledby="dataset-h">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eb-num">Contribution 1</span> Dataset</p>
+        <h2 id="dataset-h"><span class="sc">Terrastat</span>: a billion economic time series, with their text</h2>
+        <div class="split">
+          <div>
+            <p class="prose">
+              <strong>1.05 billion series and 7.6 billion observations</strong> from 8,396 datasets published by FRED, Eurostat and the OECD,
+              in one 36-column schema. Terrastat stands on its own as a resource, independent of the model.
+            </p>
+            <ul class="ticks">
+              <li>Each series keeps its <strong>publisher's text</strong>: title, units, classification codes and notes.</li>
+              <li>It is a <strong>panel</strong>: tables, aggregates and geographies stay linked, so it can be split by table without leakage.</li>
+              <li>Licence recorded per series; data kept <strong>as published</strong>.</li>
+            </ul>
+            <div class="inline-btns">
+              <a class="btn is-outline" href="https://pmontman.github.io/terrastat/" target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#i-db"/></svg>Explore Terrastat <small>docs &amp; code</small>
+              </a>
+            </div>
+          </div>
+          <div class="record" aria-label="Example Terrastat record: UNRATE">
+            <p class="record-h">One series, <b>UNRATE</b>, and the text it carries</p>
+            <dl>
+              <div><dt>source</dt><dd>FRED (BLS)</dd></div>
+              <div><dt>title</dt><dd>Unemployment Rate</dd></div>
+              <div><dt>units</dt><dd>Percent</dd></div>
+              <div><dt>freq.</dt><dd>Monthly, seasonally adjusted</dd></div>
+              <div><dt>geo</dt><dd>United States</dd></div>
+              <div><dt>tags</dt><dd>headline figure, unemployment, labor, … (14)</dd></div>
+              <div><dt>licence</dt><dd>Public domain: citation requested</dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="bridge">From Terrastat we build <strong>FRED-194k</strong> (194,442 monthly FRED series, <span class="nw">18-month</span> horizon), the benchmark used to train and evaluate the model below.</p>
+      </div>
+    </section>
+    <section id="method" aria-labelledby="method-h">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eb-num">Contribution 2</span> Model</p>
+        <h2 id="method-h">NeuroSym-CBF: structural multimodality</h2>
+        <p class="principle">Numbers and text may only <strong>set the state</strong>; neither can write the forecast.</p>
+        <p class="prose">
+          A patch encoder reads the numerical history and predicts a base state: level, trend and eleven monthly
+          seasonal coefficients. The series' own description (title, units, tags) goes through a frozen T5 encoder and,
+          together with the numerical embedding, into a sparse <strong>Top-K bottleneck</strong> (at most 16 of 128 codes active).
+          Those codes rescale the state through FiLM, and a fixed additive decoder turns the state into the forecast.
+          Neither modality can write the forecast directly, so any change in the input shows up as a change in level, trend or seasonality.
+        </p>
+        <figure>
+          <a class="fig is-wide" href="architecture.webp" target="_blank" rel="noopener">
+            <img src="architecture.webp" width="2400" height="540" alt="Architecture of NeuroSym-CBF: a patch encoder predicts the base state; metadata text goes through a frozen T5 and, with the numerical embedding, through a Top-K bottleneck and a FiLM network that modulates the state; a structural decoder sums level, trend and seasonality into the forecast." />
+          </a>
+          <figcaption><b>Architecture.</b> The sparse multimodal code modulates the base state through FiLM, θ̂ = γ(z) ⊙ θ₀ + β(z), and the structural decoder reads out ŷ = level + trend + seasonality.<span class="zoom-hint"> Swipe sideways, or tap to open full size.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+
+    <section id="results" aria-labelledby="results-h">
+      <div class="wrap">
+        <p class="eyebrow">Results</p>
+        <h2 id="results-h">Best scaled MAE at every context length</h2>
+        <div class="table-wrap" role="region" aria-label="Results table" tabindex="0">
+          <table>
+            <caption>Mean scaled MAE on <span class="nw">FRED-194k</span> by context length L (months).</caption>
+            <thead>
+              <tr><th scope="col">Model</th><th scope="col">L = 8</th><th scope="col">10</th><th scope="col">15</th><th scope="col">24</th><th scope="col">30</th></tr>
+            </thead>
+            <tbody>
+              <tr class="ours"><td>NeuroSym-CBF</td><td>.705</td><td>.638</td><td>.545</td><td>.418</td><td>.375</td></tr>
+              <tr><td>Same model, no text</td><td>.762</td><td>.690</td><td>.623</td><td>.448</td><td>.403</td></tr>
+              <tr><td>TFT (in-domain)</td><td>.758</td><td>.682</td><td>.555</td><td>.435</td><td>.387</td></tr>
+              <tr><td>Chronos-2</td><td>.752</td><td>.687</td><td>.569</td><td>.437</td><td>.393</td></tr>
+              <tr><td>TimesFM-200M</td><td>.759</td><td>.693</td><td>.589</td><td>.464</td><td>.407</td></tr>
+              <tr><td>AutoETS</td><td>.781</td><td>.709</td><td>.593</td><td>.483</td><td>.437</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note"><strong>Is it really the text?</strong> A <span class="nw">same-size</span> model without text gains at most 1.1%, and shuffling the descriptions erases the gain. <span class="nw">NeuroSym-CBF</span> is also the best model on series never seen in training.</p>
+
+        <figure>
+          <a class="fig" href="intervention.webp" target="_blank" rel="noopener">
+            <img src="intervention.webp" width="1600" height="702" alt="Silencing sparse code 99: left, the mean forecast change grows with the horizon; right, the change is concentrated on the level and trend coefficients." />
+          </a>
+          <figcaption><b>Intervening on the state.</b> Silencing code 99 (z₉₉ = 0; 19,445 series, L = 8) mostly shifts level and trend. Because the decoder is additive, the change in the forecast is exactly Δc₀ + Δc₁t̃ + Δs. Codes of the L = 30 model can be named, e.g. <i>core inflation</i> or <i>leading indicator</i>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="abstract" aria-labelledby="abstract-h">
+      <div class="wrap">
+        <p class="eyebrow">Abstract</p>
+        <h2 id="abstract-h" class="sr">Abstract</h2>
+        <p class="prose">
+          An econometric world model should synthesize the millions of time series recording economic activity into a tool that forecasts,
+          simulates scenarios, and reports its outputs in interpretable quantities. First, we introduce <span class="sc">Terrastat</span>,
+          a corpus of one billion economic time series from FRED, Eurostat and the OECD. The corpus is multimodal: each numeric series
+          carries text such as its title, units, and methodological notes. <span class="sc">Terrastat</span> is temporally aligned and can
+          serve as a massive multivariate panel, updated in real time at varying frequencies. Second, we argue for <em>structural
+          multimodality</em>: multimodal information (numeric history and text) is used to set and control an explicit econometric state —
+          the same state that agencies and policymakers already reason over and manipulate — rather than an <span class="nw">end-to-end</span> <span class="nw">black-box</span> forecast.
+          We propose this structure itself as a symbolic interface for interacting with the model, usable by human analysts and agentic
+          workflows alike.
+        </p>
+        <p class="prose">
+          We implement a univariate-panel version of structural multimodality in <span class="nw">NeuroSym-CBF</span>, trained on the monthly FRED subset,
+          <span class="nw">FRED-194k</span>. In addition to a structural time series model head, <span class="nw">NeuroSym-CBF</span> routes numerical and text embeddings through a sparse
+          <span class="nw">Top-K</span> bottleneck whose codes act on the state's coefficients. <span class="nw">NeuroSym-CBF</span> attains lower scaled MAE than <span class="nw">Chronos-2</span>, <span class="nw">TimesFM-200M</span>,
+          AutoETS and an in-domain TFT at all five context lengths tested, both on average and on the hardest series, and improves by
+          <span class="nw">6.7–12.6%</span> over a matched-backbone <span class="nw">numerical-only</span> ablation. We also show example interventions on individual bottleneck
+          coordinates, with effects traceable to level, trend, and seasonal coefficients: an initial step towards econometric world models
+          with explicit, inspectable, and intervenable states.
+        </p>
+      </div>
+    </section>
+
+    <section id="resources" aria-labelledby="resources-h">
+      <div class="wrap">
+        <p class="eyebrow">Resources</p>
+        <h2 id="resources-h">Paper, code and data</h2>
+        <div class="res">
+          <a class="card" href="https://openreview.net/forum?id=iPuK61W11H" target="_blank" rel="noopener">
+            <span class="card-ico"><svg aria-hidden="true"><use href="#i-paper"/></svg></span>
+            <h3>Paper</h3>
+            <p>Full text and appendices on OpenReview.</p>
+            <span class="go">openreview.net <svg width="13" height="13" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="card" href="https://github.com/ikerosales/NeuroSym-CBF" target="_blank" rel="noopener">
+            <span class="card-ico"><svg aria-hidden="true"><use href="#i-github"/></svg></span>
+            <h3>NeuroSym-CBF</h3>
+            <p>Model code: data pipeline, training, evaluation and the baselines (AutoETS, Chronos, TimesFM, TFT).</p>
+            <span class="go">github.com/ikerosales/NeuroSym-CBF <svg width="13" height="13" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+          <div class="card is-split">
+            <span class="card-ico"><svg aria-hidden="true"><use href="#i-db"/></svg></span>
+            <h3><span class="sc">Terrastat</span></h3>
+            <p>The corpus: documentation, schema, licensing notes and the code to fetch and refresh it from each provider.</p>
+            <span class="sub">
+              <a href="https://pmontman.github.io/terrastat/" target="_blank" rel="noopener">Docs ↗</a>
+              <a href="https://github.com/pmontman/terrastat" target="_blank" rel="noopener">GitHub ↗</a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite" aria-labelledby="cite-h">
+      <div class="wrap">
+        <p class="eyebrow">Cite</p>
+        <h2 id="cite-h">BibTeX</h2>
+        <div class="bib">
+          <pre id="bibtex" tabindex="0" aria-label="BibTeX">@inproceedings{rosales2026econometric,
+  title     = {Towards Econometric World Models: Structural
+               Multimodality and the {Terrastat} Dataset},
+  author    = {Rosales Saiz, Iker and Montero-Manso, Pablo
+               and Parrado-Hern{\'a}ndez, Emilio},
+  booktitle = {NeurIPS 2026 Workshop on Foundation Models for
+               Temporal Systems: From Forecasting to World Modeling},
+  year      = {2026},
+  month     = dec,
+  address   = {Sydney, Australia},
+  url       = {https://openreview.net/forum?id=iPuK61W11H}
+}</pre>
+          <button class="copy" type="button" data-copy="bibtex" hidden>Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="contact-h">
+      <div class="wrap contact">
+        <div>
+          <p class="eyebrow">Get in touch</p>
+          <h2 id="contact-h">Let's talk forecasting</h2>
+          <p>I'm at NeurIPS all week. Questions about the paper, Terrastat or time series foundation models are very welcome.</p>
+        </div>
+        <div class="btns" style="margin-top:0">
+          <a class="btn is-primary" href="https://www.linkedin.com/in/iker-rosales-saiz-49218531b/" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn
+          </a>
+          <a class="btn" href="/">More about me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Iker Rosales Saiz</span>
+      <span><a href="/">ikerosales.github.io</a> · <a href="https://github.com/ikerosales" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+  </footer>
+
+  <nav class="dock" aria-label="Quick links" id="dock">
+    <a class="is-primary" href="https://openreview.net/forum?id=iPuK61W11H" target="_blank" rel="noopener" tabindex="-1">
+      <svg aria-hidden="true"><use href="#i-paper"/></svg>Paper
+    </a>
+    <a href="https://github.com/ikerosales/NeuroSym-CBF" target="_blank" rel="noopener" tabindex="-1">
+      <svg aria-hidden="true"><use href="#i-github"/></svg>Code
+    </a>
+    <a href="https://pmontman.github.io/terrastat/" target="_blank" rel="noopener" tabindex="-1">
+      <svg aria-hidden="true"><use href="#i-db"/></svg>Terrastat
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      var dock = document.getElementById("dock");
+      var heroBtns = document.querySelector(".hero .btns");
+      var footer = document.querySelector("footer");
+      if (!dock || !heroBtns || !("IntersectionObserver" in window)) return;
+      document.body.classList.add("has-dock");
+      var heroVisible = true, footerVisible = false;
+      function update() {
+        var on = !heroVisible && !footerVisible;
+        dock.classList.toggle("is-on", on);
+        dock.setAttribute("aria-hidden", on ? "false" : "true");
+        Array.prototype.forEach.call(dock.querySelectorAll("a"), function (a) { a.tabIndex = on ? 0 : -1; });
+      }
+      new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; update(); }).observe(heroBtns);
+      new IntersectionObserver(function (e) { footerVisible = e[0].isIntersecting; update(); }).observe(footer);
+      update();
+    })();
+    (function () {
+      var btn = document.querySelector("[data-copy]");
+      if (!btn || !navigator.clipboard) return;
+      btn.hidden = false;
+      btn.addEventListener("click", function () {
+        var text = document.getElementById(btn.getAttribute("data-copy")).textContent;
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = "Copied";
+          btn.classList.add("is-done");
+          setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("is-done"); }, 1800);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -4,6 +4,8 @@ import {
   FiArrowLeft,
   FiArrowRight,
   FiArrowUpRight,
+  FiBookOpen,
+  FiDatabase,
   FiExternalLink,
   FiFileText,
   FiGithub,
@@ -25,9 +27,16 @@ function renderDetail(item) {
   if (typeof item === "string") return item;
   return item.map((seg, i) =>
     seg.href ? (
-      <a key={i} href={seg.href} target="_blank" rel="noreferrer" className="px-inline-link">
-        {seg.text}
-      </a>
+      // links inside the site (e.g. the paper page) open in the same tab
+      seg.href.startsWith("/") ? (
+        <a key={i} href={seg.href} className="px-inline-link">
+          {seg.text}
+        </a>
+      ) : (
+        <a key={i} href={seg.href} target="_blank" rel="noreferrer" className="px-inline-link">
+          {seg.text}
+        </a>
+      )
     ) : (
       <span key={i}>{seg.text}</span>
     )
@@ -70,12 +79,32 @@ function Headline({ reduce }) {
   );
 }
 
-// size "icon": compact round buttons for cards (label kept for screen readers and as a tooltip)
+// size "icon": compact round buttons for cards (label kept for screen readers and as a tooltip);
+// size "sm": small labelled buttons (the wide paper card), which collapse to icons on phones
 function ProjectLinks({ project, size = "lg" }) {
   const icon = size === "icon";
-  const label = (text) => (icon ? <span className="px-sr">{text}</span> : text);
+  const label = (text) =>
+    icon ? <span className="px-sr">{text}</span> : size === "sm" ? <span className="px-link-text">{text}</span> : text;
+  // a project with its own page (the paper) makes that page the main action; GitHub becomes secondary
+  const githubPrimary = !project.page;
   return (
     <>
+      {project.page && (
+        <a className={`px-link is-${size} is-primary`} href={project.page} title={icon ? "Paper page" : undefined}>
+          <FiArrowUpRight /> {label("Paper page")}
+        </a>
+      )}
+      {project.paper && (
+        <a
+          className={`px-link is-${size} is-secondary-sm`}
+          href={project.paper}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={icon || size === "sm" ? "Paper on OpenReview" : undefined}
+        >
+          <FiBookOpen /> {label("Paper")}
+        </a>
+      )}
       {project.githubDisabled ? (
         <span className={`px-link is-disabled is-${size}`} title="Code not published yet">
           <FiGithub /> {label("Code soon")}
@@ -83,14 +112,14 @@ function ProjectLinks({ project, size = "lg" }) {
       ) : (
         project.link && (
           <a
-            className={`px-link is-${size} is-primary`}
+            className={`px-link is-${size}${githubPrimary ? " is-primary" : ""}`}
             href={project.link}
             target="_blank"
             rel="noopener noreferrer"
-            title={icon ? "Code on GitHub" : undefined}
+            title={icon || size === "sm" ? "Code on GitHub" : undefined}
           >
-            <FiGithub /> {label("GitHub")}
-            {!icon && <FiArrowUpRight className="px-link-arrow" />}
+            <FiGithub /> {label(githubPrimary ? "GitHub" : "Code")}
+            {!icon && githubPrimary && <FiArrowUpRight className="px-link-arrow" />}
           </a>
         )
       )}
@@ -116,6 +145,18 @@ function ProjectLinks({ project, size = "lg" }) {
           <FiExternalLink /> {label("Live app")}
         </a>
       )}
+      {project.extraLinks?.map((l) => (
+        <a
+          key={l.href}
+          className={`px-link is-${size} is-secondary-sm`}
+          href={l.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={icon || size === "sm" ? l.label : undefined}
+        >
+          <FiDatabase /> {label(l.label)}
+        </a>
+      ))}
     </>
   );
 }
@@ -186,7 +227,7 @@ function ProjectCard({ project, onOpen, reduce, order }) {
 
   return (
     <motion.article
-      className={`px-card${project.category === "thesis" ? " is-featured" : ""}`}
+      className={`px-card${project.category === "thesis" ? " is-featured" : ""}${project.category === "paper" ? " is-paper" : ""}`}
       onPointerMove={onMove}
       variants={cardVariants((order % 3) * 0.08)}
       initial={reduce ? false : "hidden"}
@@ -215,6 +256,7 @@ function ProjectCard({ project, onOpen, reduce, order }) {
           {project.kind && <span className="px-kind-inline">{project.kind}</span>}
           <p className="px-subtitle">{project.subtitle}</p>
           <h3 className="px-name">{project.name}</h3>
+          {project.authors && <p className="px-authors">{project.authors}</p>}
           <p className="px-desc">{project.description}</p>
         </motion.div>
 
@@ -246,7 +288,7 @@ function ProjectCard({ project, onOpen, reduce, order }) {
                 <FiArrowRight />
               </span>
             </button>
-            <ProjectLinks project={project} size="icon" />
+            <ProjectLinks project={project} size={project.page ? "sm" : "icon"} />
           </div>
         </motion.div>
       </div>
@@ -341,6 +383,11 @@ function ProjectModal({ project, list, onClose, onNavigate, navigated, reduce })
               <motion.h3 id="px-modal-title" className="px-modal-name" {...stagger(1)}>
                 {project.name}
               </motion.h3>
+              {project.authors && (
+                <motion.p className="px-authors" {...stagger(2)}>
+                  {project.authors}
+                </motion.p>
+              )}
               <motion.p className="px-modal-desc" {...stagger(2)}>
                 {project.description}
               </motion.p>

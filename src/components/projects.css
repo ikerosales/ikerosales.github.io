@@ -483,3 +483,70 @@
 @media (prefers-reduced-motion: reduce) {
   .px *, .px *::before, .px *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- the paper (NeurIPS): one wide card across the whole grid ---------- */
+.px-authors {
+  margin: 0;
+  color: var(--px-dim);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.px-modal .px-authors { font-size: 14px; margin-top: -6px; }
+.px-card.is-paper {
+  grid-column: 1 / -1;
+  border-color: rgba(255, 238, 16, .45);
+  background: linear-gradient(110deg, rgba(255, 238, 16, .06), rgba(255, 238, 16, 0) 55%), var(--px-panel);
+  box-shadow: 0 30px 80px -40px rgba(255, 238, 16, .35);
+}
+.px-card.is-paper:hover { border-color: rgba(255, 238, 16, .75); }
+.px-card.is-paper .px-media img { object-position: 50% 30%; }
+.px-card.is-paper .px-name { font-size: 22px; line-height: 1.22; -webkit-line-clamp: 3; min-height: 0; text-wrap: balance; }
+.px-card.is-paper .px-desc { -webkit-line-clamp: 3; font-size: 14px; }
+.px-card.is-paper .px-subtitle { color: var(--px-accent); }
+.px-card.is-paper .px-stats { max-width: 420px; }
+.px-link.is-sm .px-link-arrow { display: none; }
+.px-link.is-sm { padding: 0 12px; gap: 6px; height: 40px; }
+.px-link.is-sm.is-primary { background: var(--px-accent); border-color: var(--px-accent); color: #0a0a0a; }
+.px-link.is-sm.is-primary:hover { color: #0a0a0a; box-shadow: 0 8px 24px -10px rgba(255, 238, 16, .8); }
+
+/* tablets and up: image on the left, text on the right */
+@media (min-width: 761px) {
+  .px-card.is-paper { flex-direction: row; }
+  .px-card.is-paper .px-media { flex: 0 0 42%; aspect-ratio: auto; min-height: 360px; }
+  .px-card.is-paper .px-media::after { background: linear-gradient(90deg, rgba(21,21,21,0) 70%, rgba(21,21,21,.55) 100%); }
+  .px-card.is-paper .px-body { padding: 26px 28px 24px; gap: 10px; justify-content: center; }
+  .px-card.is-paper .px-media img { object-position: 50% 14%; }
+}
+@media (min-width: 761px) and (max-width: 1024px) {
+  .px-card.is-paper .px-media { flex-basis: 38%; min-height: 400px; }
+  .px-card.is-paper .px-name { font-size: 19px; }
+  .px-card.is-paper .px-body { padding: 20px 22px; }
+  /* one row of actions: the secondary links become icons (labels stay for screen readers and tooltips) */
+  .px-link.is-sm:not(.is-primary) { width: 40px; padding: 0; justify-content: center; font-size: 15px; }
+  .px-link.is-sm:not(.is-primary) .px-link-text {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+@media (min-width: 1440px) {
+  .px-card.is-paper .px-media { min-height: 400px; }
+  .px-card.is-paper .px-name { font-size: 25px; }
+}
+/* small tablets: stacked, image on top */
+@media (min-width: 641px) and (max-width: 760px) {
+  .px-card.is-paper .px-media { aspect-ratio: 16 / 9; }
+}
+/* phones: same compact row as the others, labelled links become icons */
+@media (max-width: 640px) {
+  .px-card.is-paper { box-shadow: none; }
+  .px-card.is-paper .px-name { font-size: 15px; -webkit-line-clamp: 3; }
+  .px-card.is-paper .px-authors { display: none; }
+  /* two links on the phone card like the others; the detail view has them all */
+  .px-card.is-paper .px-link.is-secondary-sm { display: none; }
+  /* outlined, so it doesn't read as a second "Read more" */
+  .px-card.is-paper .px-link.is-sm.is-primary { background: transparent; color: var(--px-accent); border-color: var(--px-accent); }
+  .px-card.is-paper .px-subtitle { white-space: normal; }
+  .px-link.is-sm { width: 40px; height: 40px; padding: 0; justify-content: center; font-size: 15px; }
+  .px-link.is-sm .px-link-text {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}

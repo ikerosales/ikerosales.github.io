@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { FiFileText, FiGithub, FiLinkedin } from "react-icons/fi";
+import { FiArrowRight, FiFileText, FiGithub, FiLinkedin } from "react-icons/fi";
 import { createHeroField } from "./heroField";
 import "./hero.css";
 
@@ -52,6 +52,13 @@ const Hero = () => {
       <canvas ref={canvasRef} className="hx-bg" aria-hidden="true" />
       <div className="hx-veil" />
       <motion.div className="hx-stmt" style={reduce ? undefined : { y, opacity }}>
+        <a className="hx-news hx-rise" style={{ "--d": "0.05s" }} href="/neurips2026/">
+          <span className="hx-news-tag">NeurIPS 2026</span>
+          <span className="hx-news-text">
+            Workshop paper<span className="hx-news-long">: Towards Econometric World Models</span>
+          </span>
+          <FiArrowRight aria-hidden="true" className="hx-news-arrow" />
+        </a>
         <h1 className="hx-title">
           <span className="hx-hi"><Word d={0.15}>Hi,</Word><Gap /><Word d={0.23}>I'm</Word></span>
           <span ref={nameRef} className="hx-name"><Word d={0.36}><em>Iker</em></Word><Gap /><Word d={0.46}>Rosales</Word></span>
